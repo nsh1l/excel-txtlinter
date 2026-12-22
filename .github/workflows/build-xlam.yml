@@ -1,0 +1,28 @@
+name: Build xlam
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "build/**"
+      - ".github/workflows/build-xlam.yml"
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup VBA runtime
+        uses: DecimalTurn/setup-vba@1a34c76cc5d0e2ae3f1da2b008a4aa097da59f23 # v0.3.0
+        with:
+          office-apps: Excel
+          office-language: ja-JP
+      - name: Build TextLint.xlam
+        shell: pwsh
+        run: ./build/build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TextLint-xlam
+          path: dist/TextLint.xlam
+          if-no-files-found: error
