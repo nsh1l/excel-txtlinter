@@ -1,0 +1,13 @@
+# 生成物（build/build.ps1 で生成する。リポジトリには含めない）
+dist/
+*.xlam
+*.xlsm
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / エディタ
+.DS_Store
+Thumbs.db
+.vscode/

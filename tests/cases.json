@@ -1,0 +1,125 @@
+{
+  "comment": "VBA (src/TextLint.bas NormalizeText) と Python参照実装 (tests/rules.py) で共有する変換ケース表。全ルール有効・波ダッシュ方向は fullwidth (U+301C -> U+FF5E) が既定。",
+  "cases": [
+    {
+      "name": "fullwidth digits",
+      "input": "１２３４５",
+      "expected": "12345"
+    },
+    {
+      "name": "fullwidth alphabet",
+      "input": "ＡＢＣａｂｃ",
+      "expected": "ABCabc"
+    },
+    {
+      "name": "fullwidth symbols",
+      "input": "（株）＠＃％",
+      "expected": "(株)@#%"
+    },
+    {
+      "name": "katakana stays fullwidth",
+      "input": "カメラ",
+      "expected": "カメラ"
+    },
+    {
+      "name": "halfwidth kana",
+      "input": "ｶﾒﾗ",
+      "expected": "カメラ"
+    },
+    {
+      "name": "halfwidth kana dakuten",
+      "input": "ｶﾞｷﾞｸﾞ",
+      "expected": "ガギグ"
+    },
+    {
+      "name": "halfwidth kana handakuten",
+      "input": "ﾊﾟﾋﾟﾌﾟ",
+      "expected": "パピプ"
+    },
+    {
+      "name": "halfwidth kana punctuation",
+      "input": "ｱｲｳｴｵ｡｢｣､･ｰ",
+      "expected": "アイウエオ。「」、・ー"
+    },
+    {
+      "name": "ideographic space",
+      "input": "東京　大阪",
+      "expected": "東京 大阪"
+    },
+    {
+      "name": "trim and compress spaces",
+      "input": "  東京   大阪  ",
+      "expected": "東京 大阪"
+    },
+    {
+      "name": "keep inner newline",
+      "input": "一行目\n二行目",
+      "expected": "一行目\n二行目"
+    },
+    {
+      "name": "trim around newline",
+      "input": "  一行目  \n  二行目  ",
+      "expected": "一行目\n二行目"
+    },
+    {
+      "name": "trim leading trailing newlines",
+      "input": "\n\n本文\n\n",
+      "expected": "本文"
+    },
+    {
+      "name": "tab becomes space",
+      "input": "東京\t大阪",
+      "expected": "東京 大阪"
+    },
+    {
+      "name": "wave dash to fullwidth tilde",
+      "input": "1〜2",
+      "expected": "1～2"
+    },
+    {
+      "name": "fullwidth tilde kept",
+      "input": "1～2",
+      "expected": "1～2"
+    },
+    {
+      "name": "minus sign to hyphen",
+      "input": "−5",
+      "expected": "-5"
+    },
+    {
+      "name": "dash variants to hyphen",
+      "input": "a‐b‑c–d—e",
+      "expected": "a-b-c-d-e"
+    },
+    {
+      "name": "fullwidth yen to yen sign",
+      "input": "￥1,000",
+      "expected": "¥1,000"
+    },
+    {
+      "name": "zero width removed",
+      "input": "東​京‌大‍阪﻿",
+      "expected": "東京大阪"
+    },
+    {
+      "name": "control chars removed",
+      "input": "東\u0001京\u0002",
+      "expected": "東京"
+    },
+    {
+      "name": "product code mixed",
+      "input": "Ｚ５４１０１Ｔ　ｶﾒﾗ",
+      "expected": "Z54101T カメラ"
+    },
+    {
+      "name": "already clean",
+      "input": "東京 大阪 123",
+      "expected": "東京 大阪 123"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "expected": ""
+    }
+  ]
+}
