@@ -5,17 +5,17 @@
       <tab id="tabTextLint" label="文字Lint">
         <group id="grpTextLint" label="文字Lint">
           <button id="btnCheck" label="チェック" size="large"
-                  imageMso="ProofingToolsCheckSpelling"
+                  imageMso="SpellingAndGrammar"
                   onAction="OnTextLintCheck"
                   screentip="文字Lintチェック"
                   supertip="選択範囲（単一セル選択時はシート全体）の文字列セルを走査し、修正候補を結果シートに出します。" />
           <button id="btnApply" label="結果を適用" size="large"
-                  imageMso="AcceptChange"
+                  imageMso="ReviewAcceptChange"
                   onAction="OnTextLintApply"
                   screentip="結果を適用"
                   supertip="結果シートで「適用」が○の行だけを反映します。現在値が修正前と違う行はスキップします。" />
           <button id="btnSettings" label="設定" size="large"
-                  imageMso="OptionsDialog"
+                  imageMso="Gears"
                   onAction="OnTextLintSettings"
                   screentip="文字Lint設定"
                   supertip="ルールのオン/オフを設定するシートを開きます。" />
