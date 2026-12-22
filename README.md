@@ -75,3 +75,4 @@ python -m unittest discover -s tests -v
 ## ライセンス
 
 MIT（[LICENSE](LICENSE)）
+
